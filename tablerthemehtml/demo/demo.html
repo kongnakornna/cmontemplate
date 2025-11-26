@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+    <meta http-equiv="X-UA-Compatible" content="ie=edge"/>
+    <title>Tabler Drag & Drop Kanban</title>
+    <!-- Tabler Core CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/@tabler/core@latest/dist/css/tabler.min.css" rel="stylesheet"/>
+    <!-- SortableJS for Drag and Drop -->
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+    <style>
+      /* Custom styles for the drag effect */
+      .sortable-ghost {
+        opacity: 0.4;
+        background-color: #f4f6fa;
+        border: 2px dashed #cbd5e1;
+      }
+      .sortable-drag {
+        cursor: grabbing;
+      }
+      .kanban-col {
+        min-height: 500px; /* Ensure empty columns can receive drops */
+        background-color: #f8fafc;
+        border-radius: 4px;
+        padding: 1rem;
+      }
+    </style>
+  </head>
+  <body class="d-flex flex-column">
+    <div class="page page-center">
+      <div class="container-xl py-4">
+        
+        <div class="page-header d-print-none">
+          <div class="row g-2 align-items-center">
+            <div class="col">
+              <h2 class="page-title">Project Kanban Board</h2>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kanban Board Structure -->
+        <div class="row row-deck row-cards mt-3">
+          
+          <!-- Column 1: To Do -->
+          <div class="col-md-4">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">To Do</h3>
+                <span class="badge bg-secondary ms-auto">3</span>
+              </div>
+              <div class="card-body kanban-col" id="todo">
+                
+                <!-- Draggable Card 1 -->
+                <div class="card mb-3 cursor-grab">
+                  <div class="card-body">
+                    <h3 class="card-title">Research "Gafanaui" typo</h3>
+                    <p class="text-muted">Identify if user meant Kanban or Grafana.</p>
+                    <div class="d-flex align-items-center mt-2">
+                      <span class="avatar avatar-xs rounded me-2" style="background-image: url('https://preview.tabler.io/static/avatars/000m.jpg')"></span>
+                      <span class="text-muted ms-auto">2 days ago</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Draggable Card 2 -->
+                <div class="card mb-3 cursor-grab">
+                  <div class="card-body">
+                    <h3 class="card-title">Update HTML structure</h3>
+                    <p class="text-muted">Implement Tabler grid system.</p>
+                    <div class="mt-2">
+                       <span class="badge bg-blue-lt">Design</span>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2: In Progress -->
+          <div class="col-md-4">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">In Progress</h3>
+                <span class="badge bg-warning ms-auto">1</span>
+              </div>
+              <div class="card-body kanban-col" id="inprogress">
+                
+                <!-- Draggable Card 3 -->
+                <div class="card mb-3 cursor-grab">
+                  <div class="card-status-top bg-warning"></div>
+                  <div class="card-body">
+                    <h3 class="card-title">Integrate SortableJS</h3>
+                    <p class="text-muted">Make the cards draggable between columns.</p>
+                    <div class="d-flex align-items-center mt-2">
+                      <span class="avatar avatar-xs rounded me-2" style="background-image: url('https://preview.tabler.io/static/avatars/002m.jpg')"></span>
+                      <span class="avatar avatar-xs rounded me-2" style="background-image: url('https://preview.tabler.io/static/avatars/003m.jpg')"></span>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 3: Done -->
+          <div class="col-md-4">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Done</h3>
+                <span class="badge bg-success ms-auto">1</span>
+              </div>
+              <div class="card-body kanban-col" id="done">
+                
+                <!-- Draggable Card 4 -->
+                <div class="card mb-3 cursor-grab">
+                  <div class="card-status-start bg-success"></div>
+                  <div class="card-body">
+                    <h3 class="card-title">Setup Repository</h3>
+                    <p class="text-muted">Initial commit and project setup.</p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function() {
+        // Define the containers for the drag and drop
+        const containers = [
+          document.getElementById('todo'),
+          document.getElementById('inprogress'),
+          document.getElementById('done')
+        ];
+
+        // Initialize SortableJS for each container
+        containers.forEach(function(container) {
+          new Sortable(container, {
+            group: 'kanban', // Allow dragging between lists
+            animation: 150,
+            ghostClass: 'sortable-ghost', // Class applied to the drop placeholder
+            dragClass: 'sortable-drag',   // Class applied to the item while dragging
+            delay: 100,
+            delayOnTouchOnly: true
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
